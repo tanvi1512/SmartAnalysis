@@ -22,7 +22,7 @@ Uses Google Gemini to generate natural-language business insights.
 ### 6. Conversational Q&A
 Allows users to ask questions about numerical data and customer reviews using Pandas-based analysis and review-based retrieval.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Programming:** Python
 - **Backend:** Flask
