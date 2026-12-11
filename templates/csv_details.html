@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSV Details | SmartAnalysis</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <header class="page-header">
+
+            <h1>SmartAnalysis</h1>
+
+            <h2>CSV Details</h2>
+
+            <p class="dataset-name">{{ filename }}</p>
+
+            <div class="details-actions">
+
+                <a href="{{ url_for('index') }}" class="header-button">
+                    Back to Dashboard
+                </a>
+
+                <a href="{{ url_for('download_cleaned') }}"
+                   class="header-button primary-button">
+                    Download Cleaned CSV
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- CLEANING REPORT -->
+        <section class="details-section">
+
+            <h2>Cleaning Report</h2>
+
+            <pre>{{ report | tojson(indent=2) }}</pre>
+
+        </section>
+
+
+        <!-- ORIGINAL DATASET -->
+        <section class="details-section">
+
+            <h2>Original Dataset Preview</h2>
+
+            <div class="table-container">
+                {{ original_preview | safe }}
+            </div>
+
+        </section>
+
+
+        <!-- CLEANED DATASET -->
+        <section class="details-section">
+
+            <h2>Cleaned Dataset Preview</h2>
+
+            <div class="table-container">
+                {{ cleaned_preview | safe }}
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

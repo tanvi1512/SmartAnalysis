@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartAnalysis | AI Business Intelligence</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="main-header">
+
+            <div class="header-top">
+
+                <h1>SmartAnalysis</h1>
+
+                <p>
+                    AI-Powered Business Intelligence & Customer Sentiment Analytics Copilot
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a href="{{ url_for('csv_details') }}" class="header-button">
+                    CSV Details
+                </a>
+
+                <button id="uploadTrigger" class="header-button">
+                    Upload CSV
+                </button>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv"
+                    hidden
+                >
+
+            </div>
+
+        </header>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <div id="statusMessage" class="status-message hidden"></div>
+
+
+        <!-- WELCOME SCREEN -->
+
+        <section id="welcomeScreen" class="welcome-screen">
+
+            <div class="welcome-content">
+
+                <h2>Turn Your Data Into Decisions</h2>
+
+                <p>
+                    Upload your CSV dataset to automatically clean,
+                    analyze, visualize and understand your business data.
+                </p>
+
+                <button id="welcomeUpload" class="primary-button">
+                    Upload Your Dataset
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+
+        <main id="dashboard" class="dashboard hidden">
+
+            <div class="dashboard-heading">
+
+                <div>
+
+                    <h2>Analytics Dashboard</h2>
+
+                    <p id="datasetName"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="summary-section">
+
+                <div id="summaryCards" class="summary-grid"></div>
+
+            </section>
+
+
+            <!-- MAIN DASHBOARD LAYOUT -->
+
+            <div class="main-dashboard-layout">
+
+
+                <!-- LEFT CONTENT: 70% -->
+
+                <div class="dashboard-main-content">
+
+
+                    <!-- NUMERICAL ANALYSIS -->
+
+                    <section class="dashboard-section">
+
+                        <h2>Numerical Analysis</h2>
+
+                        <div
+                            id="numericCharts"
+                            class="charts-grid"
+                        ></div>
+
+                    </section>
+
+
+                    <!-- CATEGORICAL ANALYSIS -->
+
+                    <section class="dashboard-section">
+
+                        <h2>Categorical Analysis</h2>
+
+                        <div
+                            id="categoricalCharts"
+                            class="charts-grid"
+                        ></div>
+
+                    </section>
+
+
+                    <!-- SENTIMENT ANALYSIS -->
+
+                    <section class="dashboard-section sentiment-section">
+
+                        <h2>Customer Sentiment Analysis</h2>
+
+                        <div
+                            id="sentimentUnavailable"
+                            class="empty-message hidden"
+                        >
+                            No customer review column was detected.
+                        </div>
+
+
+                        <div id="sentimentContent">
+
+                            <div class="sentiment-summary-grid">
+
+                                <div class="sentiment-summary-card positive-card">
+
+                                    <h3>Positive</h3>
+
+                                    <p id="positiveCount">0</p>
+
+                                    <span id="positivePercent">0%</span>
+
+                                </div>
+
+
+                                <div class="sentiment-summary-card neutral-card">
+
+                                    <h3>Neutral</h3>
+
+                                    <p id="neutralCount">0</p>
+
+                                    <span id="neutralPercent">0%</span>
+
+                                </div>
+
+
+                                <div class="sentiment-summary-card negative-card">
+
+                                    <h3>Negative</h3>
+
+                                    <p id="negativeCount">0</p>
+
+                                    <span id="negativePercent">0%</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="charts-grid">
+
+                                <div class="chart-card">
+
+                                    <h3>Sentiment Distribution</h3>
+
+                                    <div class="chart-container">
+
+                                        <canvas id="sentimentDoughnut"></canvas>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="chart-card">
+
+                                    <h3>Sentiment Overview</h3>
+
+                                    <div class="chart-container">
+
+                                        <canvas id="sentimentBar"></canvas>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- GROUP SENTIMENT -->
+
+                            <div
+                                id="groupSentimentCard"
+                                class="chart-card hidden"
+                            >
+
+                                <h3>Product / Category Sentiment</h3>
+
+                                <div class="chart-container">
+
+                                    <canvas id="groupSentimentChart"></canvas>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CUSTOMER REVIEWS -->
+
+                            <div class="dashboard-section">
+
+                                <h3>Customer Reviews</h3>
+
+                                <div class="table-container">
+
+                                    <table class="data-table">
+
+                                        <thead>
+
+                                            <tr>
+
+                                                <th>Customer Review</th>
+
+                                                <th>Sentiment</th>
+
+                                                <th>Compound Score</th>
+
+                                            </tr>
+
+                                        </thead>
+
+                                        <tbody id="reviewTableBody"></tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CLEANED DATA PREVIEW -->
+
+                    <section class="dashboard-section">
+
+                        <h2>Cleaned Dataset Preview</h2>
+
+                        <div class="table-container">
+
+                            <table class="data-table">
+
+                                <thead id="previewHead"></thead>
+
+                                <tbody id="previewBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <button
+                            id="downloadButton"
+                            class="primary-button"
+                        >
+                            Download Cleaned CSV
+                        </button>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT CONTENT: AI ASSISTANT -->
+
+                <aside class="chat-panel">
+
+                    <div class="chat-header">
+
+                        <div>
+
+                            <h2>SmartAnalysis AI</h2>
+
+                            <p>Ask questions about your dataset</p>
+
+                        </div>
+
+                        <span class="ai-status">AI Assistant</span>
+
+                    </div>
+
+
+                    <!-- CHAT MESSAGES -->
+
+                    <div
+                        id="chatMessages"
+                        class="chat-messages"
+                    >
+
+                        <div class="assistant-message">
+
+                            <div class="message-avatar">AI</div>
+
+                            <div class="message-content">
+
+                                <p>
+                                    Hello! Upload a CSV dataset to start
+                                    asking questions about your data.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUGGESTED QUESTIONS -->
+
+                    <div class="suggested-questions">
+
+                        <p>Try asking:</p>
+
+                        <button class="suggestion-button">
+                            What are the common customer complaints?
+                        </button>
+
+                        <button class="suggestion-button">
+                            What do customers like about the products?
+                        </button>
+
+                        <button class="suggestion-button">
+                            Summarize the customer feedback.
+                        </button>
+
+                    </div>
+
+
+                    <!-- CHAT INPUT -->
+
+                    <div class="chat-input-area">
+
+                        <textarea
+                            id="chatInput"
+                            placeholder="Ask a question about your data..."
+                            rows="2"
+                            disabled
+                        ></textarea>
+
+                        <button
+                            id="sendQuestion"
+                            disabled
+                        >
+                            Send
+                        </button>
+
+                    </div>
+
+
+                    <div class="chat-footer">
+
+                        Upload a CSV dataset to activate the AI assistant.
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <p>
+                SmartAnalysis | AI-Powered Business Intelligence
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- IMPORTANT: JAVASCRIPT IS LOADED AS A SEPARATE FILE -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

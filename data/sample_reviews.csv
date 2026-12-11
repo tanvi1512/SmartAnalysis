@@ -1,0 +1,10 @@
+
+review,product,rating,sales,date,category
+"Excellent quality and comfortable",Cloud Runner,5,1200,2026-01-05,Shoes
+"Very poor quality and damaged",Street Classic,1,500,2026-01-08,Shoes
+"Good product and nice design",Retro Low,4,900,2026-01-12,Shoes
+"Delivery was late",Cloud Runner,2,700,2026-02-02,Shoes
+"Absolutely love this product",Retro Low,5,1500,2026-02-07,Shoes
+"Average quality",Street Classic,3,800,2026-02-10,Shoes
+"Great comfort and beautiful design",Cloud Runner,5,1800,2026-02-16,Shoes
+"Poor stitching",Street Classic,1,600,2026-03-01,Shoes
